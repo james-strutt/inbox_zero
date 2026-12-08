@@ -774,11 +774,17 @@ canvas.addEventListener('pointerdown', e => {
   const j = $('joy'); j.style.display = 'block'; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px';
   $('joyKnob').style.transform = 'translate(0,0)';
 });
+const JOY_RADIUS = 40, JOY_DEAD = 5, JOY_FULL = 22;
 addEventListener('pointermove', e => {
   if (!joy.active || e.pointerId !== joy.id) return;
-  let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy; const L = Math.hypot(dx, dy), R = 50;
-  if (L > R) { dx *= R / L; dy *= R / L; }
-  joy.x = dx / R; joy.y = dy / R;
+  let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy; const L = Math.hypot(dx, dy), reach = Math.min(L, JOY_RADIUS);
+  if (L > JOY_RADIUS) {
+    const k = JOY_RADIUS / L;
+    joy.ox += dx * (1 - k); joy.oy += dy * (1 - k); dx *= k; dy *= k;
+    const j = $('joy'); j.style.left = joy.ox + 'px'; j.style.top = joy.oy + 'px';
+  }
+  const push = reach > JOY_DEAD ? Math.min(1, (reach - JOY_DEAD) / (JOY_FULL - JOY_DEAD)) / reach : 0;
+  joy.x = dx * push; joy.y = dy * push;
   $('joyKnob').style.transform = `translate(${dx}px,${dy}px)`;
 });
 const endJoy = e => { if (joy.active && e.pointerId === joy.id) { joy.active = false; joy.x = joy.y = 0; $('joy').style.display = 'none'; } };
