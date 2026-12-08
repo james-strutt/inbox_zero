@@ -783,6 +783,7 @@ addEventListener('pointermove', e => {
 });
 const endJoy = e => { if (joy.active && e.pointerId === joy.id) { joy.active = false; joy.x = joy.y = 0; $('joy').style.display = 'none'; } };
 addEventListener('pointerup', endJoy); addEventListener('pointercancel', endJoy);
+addEventListener('pointerup', () => { if (Sfx.ctx?.state === 'suspended') Sfx.ctx.resume(); });
 $('dashBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (game.state === 'playing') tryDash(); });
 $('markBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); launchMark(); });
 
@@ -1740,7 +1741,7 @@ function beginDuel() {
   $('oppName').textContent = duel.peer.name; $('oppMeter').hidden = false; $('throwBtn').hidden = false;
   $('dayLabel').textContent = 'Duel'; $('againBtn').textContent = 'Back to lobby';
   hero.invuln = 3.4;
-  banner('Duel!', `${duel.peer.name} vs you. Space throws, Shift dashes`, 1);
+  banner('Duel!', `${duel.peer.name} vs you. ${isTouch ? 'Tap THROW to throw, SPIN to dash' : 'Space throws, Shift dashes'}`, 1);
 }
 function closeDuel() {
   if (duel) { clearTimeout(duel.connectTimer); duel.net.close(); duel = null; }

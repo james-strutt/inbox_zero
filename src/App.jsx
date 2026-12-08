@@ -88,7 +88,7 @@ export default function App() {
               </div>
               <ul className="online-list" id="onlineList"></ul>
               <p className="best" id="onlineMsg"></p>
-              <p className="keys">Duel: <kbd>Space</kbd> throw &nbsp;·&nbsp; <kbd>Shift</kbd> dash &nbsp;·&nbsp; first to 100% stress loses</p>
+              <p className="keys">Duel: <span className="desk-only"><kbd>Space</kbd> throw &nbsp;·&nbsp; <kbd>Shift</kbd> dash</span><span className="touch-only">tap THROW to throw, SPIN to dash</span> &nbsp;·&nbsp; first to 100% stress loses</p>
             </div>
           </div>
         </article>
